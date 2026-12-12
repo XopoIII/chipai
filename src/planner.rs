@@ -11,7 +11,7 @@ use std::time::{Duration, Instant};
 use crate::config::Config;
 use crate::dns::{self, DnsRelay};
 use crate::plan::{self, Plan};
-use crate::ui::Style;
+use crate::ui::{self, Style};
 use crate::web as browser;
 
 /// Retry period while the DNS relay is not running yet.
@@ -229,16 +229,19 @@ fn apply_plan(
                         style.ok(
                             "resolver",
                             &format!(
-                                "{} files written, {} left alone, {} domains not served by the relay",
+                                "{} files written, {} left alone, {} not served by the relay",
                                 report.written,
                                 report.skipped.len(),
-                                skipped.len()
+                                ui::domains(skipped.len())
                             ),
                         );
                         if !direct.is_empty() {
                             style.info(
                                 "direct",
-                                &format!("{} domains already work directly", direct.len()),
+                                &format!(
+                                    "{} reachable without the relay",
+                                    ui::domains(direct.len())
+                                ),
                             );
                         }
                         if !skipped.is_empty() {
@@ -269,7 +272,7 @@ fn apply_plan(
     if !throttled.is_empty() {
         style.warn(
             "throttled",
-            &format!("{} domains stopped after a few bytes", throttled.len()),
+            &format!("{} stopped after a few bytes", ui::domains(throttled.len())),
         );
     }
 }
@@ -288,7 +291,10 @@ fn report_empty(style: &Style, plan: &Plan, active: bool) {
     if !plan.throttled.is_empty() {
         style.warn(
             "throttled",
-            &format!("{} domains stopped after a few bytes", plan.throttled.len()),
+            &format!(
+                "{} stopped after a few bytes",
+                ui::domains(plan.throttled.len())
+            ),
         );
     }
 }

@@ -63,7 +63,7 @@ pub(crate) fn run(style: &Style, args: &Args) -> ExitCode {
         );
         style.info(
             "rules",
-            &format!("{} domains are routed through chai", web::applied_count()),
+            &format!("{} routed through chai", ui::domains(web::applied_count())),
         );
         return ExitCode::SUCCESS;
     }
@@ -89,7 +89,7 @@ pub(crate) fn run(style: &Style, args: &Args) -> ExitCode {
         domains.retain(|domain| group.domains.iter().any(|known| known == domain));
         style.info(
             "group",
-            &format!("{} · {} domains", group.name, domains.len()),
+            &format!("{} · {}", group.name, ui::domains(domains.len())),
         );
     }
     report_gaps(style, args, &skipped, &direct, &throttled);
@@ -173,8 +173,8 @@ fn report_gaps(
         style.info(
             "skipped",
             &format!(
-                "{} domains the relay does not serve are left direct",
-                skipped.len()
+                "{} not served by the relay; left direct",
+                ui::domains(skipped.len())
             ),
         );
         if args.verbose {
@@ -185,8 +185,8 @@ fn report_gaps(
         style.info(
             "direct",
             &format!(
-                "{} domains already work directly and are left alone",
-                direct.len()
+                "{} reachable directly; left alone",
+                ui::domains(direct.len())
             ),
         );
         if args.verbose {
@@ -197,8 +197,8 @@ fn report_gaps(
         style.warn(
             "throttled",
             &format!(
-                "{} domains answered and then stalled; that looks like network throttling",
-                throttled.len()
+                "{} answered and then stalled; that looks like network throttling",
+                ui::domains(throttled.len())
             ),
         );
         if args.verbose {
@@ -275,8 +275,8 @@ fn dry_run(
         style.warn(
             "throttled",
             &format!(
-                "{} domains stopped after a few bytes; this looks like throttling",
-                throttled.len()
+                "{} stopped after a few bytes; this looks like throttling",
+                ui::domains(throttled.len())
             ),
         );
     }
@@ -284,8 +284,8 @@ fn dry_run(
     style.ok(
         "dry run",
         &format!(
-            "no system files changed · {} domains would be written",
-            domains.len()
+            "no system files changed · {} would be written",
+            ui::domains(domains.len())
         ),
     );
     if failures == 0 {

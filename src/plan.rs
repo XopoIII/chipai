@@ -78,8 +78,13 @@ pub(crate) fn panel(style: &Style, title: &str, plan: &Plan) {
     for status in statuses {
         match status.address {
             Some(address) => {
+                let noun = if status.domains.len() == 1 {
+                    "domain"
+                } else {
+                    "domains"
+                };
                 let mut detail = format!(
-                    "{} of {} domains · {address}{}",
+                    "{} of {} {noun} · {address}{}",
                     status.usable,
                     status.domains.len(),
                     if status.relays.len() > 1 {

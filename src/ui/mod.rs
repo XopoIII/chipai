@@ -71,6 +71,15 @@ pub(crate) fn age(seconds: u64) -> String {
     }
 }
 
+/// `1 domain` or `4 domains`: the noun agrees with the count it follows.
+pub(crate) fn domains(count: usize) -> String {
+    if count == 1 {
+        "1 domain".to_owned()
+    } else {
+        format!("{count} domains")
+    }
+}
+
 impl Style {
     /// Detects whether colour and Unicode symbols may be used.
     pub(crate) fn detect(force_plain: bool) -> Self {

@@ -297,8 +297,8 @@ fn report(style: &Style, plan: &Plan) {
         style.info(
             "direct",
             &format!(
-                "{} domains already work directly: {}",
-                plan.direct.len(),
+                "{} reachable directly: {}",
+                ui::domains(plan.direct.len()),
                 short(&plan.direct)
             ),
         );
@@ -307,8 +307,8 @@ fn report(style: &Style, plan: &Plan) {
         style.info(
             "skipped",
             &format!(
-                "{} relay-unsupported domains stay direct: {}",
-                plan.skipped.len(),
+                "{} not served by the relay; left direct: {}",
+                ui::domains(plan.skipped.len()),
                 short(&plan.skipped)
             ),
         );
@@ -317,8 +317,8 @@ fn report(style: &Style, plan: &Plan) {
         style.warn(
             "throttled",
             &format!(
-                "{} domains answered and then stalled: {}",
-                plan.throttled.len(),
+                "{} answered and then stalled: {}",
+                ui::domains(plan.throttled.len()),
                 short(&plan.throttled)
             ),
         );

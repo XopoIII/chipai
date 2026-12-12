@@ -156,7 +156,11 @@ fn now_rows(config: &Config, state: service::Status, newest: Option<&str>) -> Ve
     }
     let applied = web::applied_count();
     rows.push(if applied > 0 {
-        ('o', "browser", format!("{applied} domains routed"))
+        (
+            'o',
+            "browser",
+            format!("{} routed", crate::ui::domains(applied)),
+        )
     } else {
         ('i', "browser", "no rules yet".to_owned())
     });
