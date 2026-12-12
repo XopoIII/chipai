@@ -176,6 +176,11 @@ line, dim section rules, one aligned label column and a closing card that says w
 and what to do next. The menu is navigated with the arrow keys, and each entry names what the
 action does; typing its number still works.
 
+![chai install --dry-run: the network measurement before anything changes](docs/images/install-dry-run.png)
+
+`chai install --dry-run` runs the whole measurement and prints this panel before anything
+changes. The relay address is masked in the image; a real run prints the address it measured.
+
 - `--plain` or `NO_COLOR=1` keeps the same lines with ASCII marks and no colour; that is what
   pipes, log files and support files receive.
 - `FORCE_COLOR=1` renders the full layout when the output is captured by an IDE, a recorder or
